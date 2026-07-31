@@ -1,0 +1,60 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "notificationsEnabled": { "type": "boolean" },
+        "lastActiveAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid"]
+    },
+    "PriceAlert": {
+      "title": "Price Alert",
+      "description": "Threshold-based price alert configuration",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetPrice": { "type": "number" },
+        "type": { "type": "string", "enum": ["buy", "sell"] },
+        "condition": { "type": "string", "enum": ["above", "below"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["active", "triggered"] },
+        "lastTriggeredAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetPrice", "type", "condition", "status"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User feedback on blog posts",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "postId": { "type": "string" }
+      },
+      "required": ["userId", "userName", "content", "createdAt", "postId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Root user documentation"
+    },
+    "/users/{userId}/alerts/{alertId}": {
+      "schema": "PriceAlert",
+      "description": "User-specific price alerts"
+    },
+    "/blogPosts/{postId}/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Comments for a specific blog post"
+    }
+  }
+}

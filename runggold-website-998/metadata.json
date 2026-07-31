@@ -1,0 +1,6 @@
+{
+  "name": "ร้านรุ้งโกลด์ หลอมทองดอนหัวฬ่อ",
+  "description": "ศูนย์รับซื้อทองและโลหะมีค่าทุกชนิด หลอมเช็คเปอร์เซ็นต์ทองเพิ่มมูลค่า ให้ราคาสูง บริการมืออาชีพ",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

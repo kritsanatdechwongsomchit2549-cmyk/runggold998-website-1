@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUser(data) {
+      return data.uid == request.auth.uid 
+        && data.email is string
+        && data.displayName is string
+        && data.notificationsEnabled is bool;
+    }
+
+    function isValidAlert(data) {
+      return data.userId == request.auth.uid
+        && data.targetPrice is number
+        && data.type in ['buy', 'sell']
+        && data.condition in ['above', 'below']
+        && data.status in ['active', 'triggered'];
+    }
+
+    function isValidComment(data) {
+      return data.userId == request.auth.uid
+        && data.userName is string
+        && data.userName.size() <= 100
+        && data.content is string
+        && data.content.size() <= 1000
+        && data.postId is string;
+    }
+
+    // User profiles
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) 
+        && request.resource.data.notificationsEnabled is bool
+        && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notificationsEnabled', 'lastActiveAt', 'displayName'])
+        );
+
+      // User alerts subcollection
+      match /alerts/{alertId} {
+        allow list: if isOwner(userId);
+        allow get: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidAlert(request.resource.data);
+        allow update: if isOwner(userId) && (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'lastTriggeredAt', 'targetPrice', 'condition', 'type'])
+        );
+        allow delete: if isOwner(userId);
+      }
+    }
+
+    // Blog posts comments
+    match /blogPosts/{postId} {
+      allow read: if true; // Metadata about the post path
+      
+      match /comments/{commentId} {
+        allow list: if true;
+        allow get: if true;
+        allow create: if isSignedIn() && isValidComment(request.resource.data);
+        allow update: if false; // Comments are immutable once posted
+        allow delete: if isOwner(resource.data.userId);
+      }
+    }
+  }
+}
