@@ -2021,7 +2021,7 @@ const Footer = () => {
     {
       name: 'สาขา 1: ดอนหัวฬ่อ',
       address: '68 20 ม.5 ดอนหัวฬ่อ เมือง ชลบุรี 20000',
-      hours: 'เปิดทุกวัน: 09:00 - 18:00 น.',
+      hours: 'เปิดทุกวัน: 09:00 - 19:00 น.',
       mapUrl: 'https://maps.app.goo.gl/nH1XFuNNB1nc3ndu7',
       embedUrl: 'https://maps.google.com/maps?q=%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%A3%E0%B8%B8%E0%B9%89%E0%B8%87%E0%B9%82%E0%B8%81%E0%B8%A5%E0%B8%94%E0%B9%8C%20%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%AD%E0%B8%A1%E0%B8%97%E0%B8%AD%E0%B8%87%20%E0%B8%94%E0%B8%AD%E0%B8%99%E0%B8%AB%E0%B8%B1%E0%B8%A7%E0%B8%AC%E0%B9%88%E0%B8%AD%20%E0%B8%AD%E0%B8%A1%E0%B8%95%E0%B8%B0%E0%B8%8A%E0%B8%A5%E0%B8%9A%E0%B8%B8%E0%B8%A3%E0%B8%B5&t=&z=15&ie=UTF8&iwloc=&output=embed'
     },
@@ -2167,7 +2167,7 @@ const Footer = () => {
             © 2026 รุ้งโกลด์ หลอมทอง. สงวนลิขสิทธิ์.
           </p>
           <div className="flex gap-8 text-[10px] uppercase tracking-[0.2em] opacity-30 font-bold">
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gold transition-colors">นโยบายความเป็นส่วนตัว</a>
+            <a href="/privacy-policy/" className="hover:text-gold transition-colors">นโยบายความเป็นส่วนตัว</a>
             <a href="#" onClick={(e) => e.preventDefault()} className="hover:text-gold transition-colors">ข้อกำหนดการใช้งาน</a>
           </div>
         </div>
